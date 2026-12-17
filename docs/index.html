@@ -680,7 +680,7 @@ modified. But it&#39;s important to realize that this isn&#39;t always the case.
 <span class="hljs-comment"># Typically blah.c would already exist, but I want to limit any additional required files</span>
 <span class="hljs-section">blah.c:</span>
 	echo <span class="hljs-string">"int main() { return 0; }"</span> &gt; blah.c <span class="hljs-comment"># Runs first</span></code></pre>
-<p>If you delete <code>blah.c</code>, all three targets will be rerun. If you edit it (and thus change the timestamp to newer than <code>blah.o</code>), the first two targets will run. If you run <code>touch blah.o</code> (and thus change the timestamp to newer than <code>blah</code>), then only the first target will run. If you change nothing, none of the targets will run. Try it out!</p>
+<p>If you delete <code>blah.c</code>, all three targets will be rerun. If you edit it (and thus change the timestamp to newer than <code>blah.o</code>), the last two targets will run. If you run <code>touch blah.o</code> (and thus change the timestamp to newer than <code>blah</code>), then only the first target will run. If you change nothing, none of the targets will run. Try it out!</p>
 <p>This next example doesn&#39;t do anything new, but is nontheless a good additional example. It will always run both targets, because <code>some_file</code> depends on <code>other_file</code>, which is never created.</p>
 <pre><code class="hljs makefile"><span class="hljs-section">some_file: other_file</span>
 	echo <span class="hljs-string">"This will always run, and runs second"</span>
